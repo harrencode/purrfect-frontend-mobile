@@ -1,50 +1,104 @@
-# Welcome to your Expo app 👋
+# Purrfect Front (Mobile)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo (SDK 54) + Expo Router mobile app for the Purrfect project.
 
-## Get started
+## Tech stack
 
-1. Install dependencies
+- Expo SDK 54, React Native 0.81, React 19
+- File-based routing via Expo Router (`app/`)
+- Maps + location: `react-native-maps`, `expo-location`
+- API client layer in `src/api/`
 
-   ```bash
-   npm install
-   ```
+## Prerequisites
 
-2. Start the app
+- Node.js (LTS recommended)
+- Android Studio (Android emulator) and/or Xcode (iOS simulator)
+- Expo Go (optional, for quick testing)
 
-   ```bash
-   npx expo start
-   ```
+## Quick start
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+1) Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+2) Configure API base URL
 
-## Learn more
+Edit the API server base URL in:
 
-To learn more about developing your project with Expo, look at the following resources:
+- [src/config/env.ts](src/config/env.ts)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Notes:
 
-## Join the community
+- **Android emulator**: use `http://10.0.2.2:8000` to reach your host machine.
+- **Physical device**: use your computer's LAN IP (example: `http://192.168.1.100:8000`).
 
-Join our community of developers creating universal apps.
+3) Start the app
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npm run start
+```
+
+Then open on Android/iOS/web from the Expo CLI options.
+
+## Scripts
+
+- `npm run start` — start Expo dev server
+- `npm run android` — start and open Android
+- `npm run ios` — start and open iOS
+- `npm run web` — start web
+- `npm run lint` — run lint
+- `npm run reset-project` — Expo starter reset script (use with care)
+
+## App routes
+
+This app uses Expo Router (file-based routing). Main routes live in `app/`:
+
+- `app/index.tsx` — entry
+- `app/home.tsx` — home
+- `app/map.tsx` — map
+- `app/lost-found.tsx` — lost & found
+- `app/rescues.tsx` — rescues
+- `app/adopts.tsx` — adoptions
+- `app/store.tsx` — store
+- `app/leaderboard.tsx` — leaderboard
+- `app/profile.tsx` — profile
+- `app/signin.tsx`, `app/signup.tsx` — auth
+
+Chat-style detail screens:
+
+- `app/chats/[chatId].tsx`
+- `app/adoptions/[chatId].tsx`
+- `app/lost-found/[chatId].tsx`
+
+Layout shell:
+
+- `app/_layout.tsx`
+
+## Source structure
+
+- `src/api/` — API client + endpoints (`auth`, `pets`, etc.)
+- `src/components/` — UI and feature components
+- `src/context/` — app-wide contexts (auth)
+- `src/store/` — store/cart contexts + modals
+- `src/utils/` — utilities (storage)
+- `src/types/` — shared TypeScript types
+- `assets/` — images and app icons
+
+## Troubleshooting
+
+### API calls fail on device/emulator
+
+- Ensure the backend is running and reachable from the device.
+- Update `API_BASE_URL` in [src/config/env.ts](src/config/env.ts).
+- If using a physical device, both devices must be on the same network.
+
+### Map/location issues
+
+- Ensure location permissions are granted on the device.
+- If a platform-specific maps key is required for your environment, add it via the normal Expo config/plugin approach.
+
+## Notes
+
+- Expo Router typed routes are enabled in [app.json](app.json) (`experiments.typedRoutes`).
